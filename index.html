@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Ale in Famiglia — il programma di Alessandro: uscita da scuola, chi lo viene a prendere, dove va a pranzo.">
+<title>Ale in Famiglia — Oggi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="family">
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><h1>Ale in Famiglia</h1><p>Il programma di Alessandro</p></div>
+    </div>
+    <a class="admin-link" href="admin.html">Area Ale 🔒</a>
+  </header>
+
+  <div class="banner" id="offline-banner" style="display:none">
+    <strong>Sei offline.</strong>
+    Vedi l'ultimo programma salvato: potrebbe non essere aggiornato.
+  </div>
+  <div class="banner" id="sync-banner" style="display:none"></div>
+  <div class="banner">
+    <strong>Come funziona questo sito</strong>
+    GitHub Pages non ha un database condiviso: dopo ogni cambio Ale deve mandare ai nonni il nuovo link (es. su WhatsApp). Aprendo quel link, qui si vede il programma aggiornato.
+  </div>
+
+  <main>
+    <section id="today"></section>
+    <section id="week" style="display:none"></section>
+  </main>
+
+  <footer class="footer">
+    Settimana base: lunedì e giovedì da Nonno Francino, martedì e venerdì da Nonno Gionni e Nonna Gigia, mercoledì alterno.
+  </footer>
+</div>
+
+<nav class="tabs">
+  <button type="button" id="tab-today" class="active">📅 Oggi</button>
+  <button type="button" id="tab-week">🗓️ Settimana</button>
+</nav>
+
+<script src="schedule.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Ale in Famiglia — area admin di Alessandro: modifica il programma della settimana.">
+<title>Ale in Famiglia — Admin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="admin">
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><h1>Area Ale</h1><p>Modifica il programma</p></div>
+    </div>
+    <a class="admin-link light" href="index.html">👀 Vedi come i nonni</a>
+  </header>
+
+  <div class="banner" id="offline-banner" style="display:none">
+    <strong>Sei offline.</strong>
+    Vedi l'ultimo programma salvato: potrebbe non essere aggiornato.
+  </div>
+  <div class="banner" id="sync-banner" style="display:none"></div>
+  <div class="banner warn">
+    <strong>Importante: manda il link ai nonni dopo ogni cambio!</strong>
+    Questo sito non ha un database condiviso: le modifiche restano su questo telefono finché non premi “Copia link da mandare ai nonni” e lo mandi (es. su WhatsApp). Chi apre quel link vede il programma aggiornato. Inoltre questa pagina non ha una password: non condividerne il link con altri.
+  </div>
+
+  <main>
+    <div class="week-nav">
+      <button type="button" class="nav-btn" id="prev-week">← Prima</button>
+      <h2 id="week-title">Settimana</h2>
+      <button type="button" class="nav-btn" id="next-week">Dopo →</button>
+    </div>
+    <button type="button" class="btn ghost" id="this-week" style="margin-bottom:14px">Torna a questa settimana</button>
+
+    <section id="days"></section>
+
+    <p class="meta" id="updated-line"></p>
+
+    <div class="actions">
+      <button type="button" class="btn green" id="confirm-week">✓ Conferma tutta la settimana</button>
+      <button type="button" class="btn" id="copy-prev">⧉ Copia la settimana scorsa</button>
+      <button type="button" class="btn ghost" id="apply-exit">🕐 Stesso orario di uscita per tutta la settimana</button>
+      <button type="button" class="btn" id="share-link">🔗 Copia link da mandare ai nonni</button>
+      <button type="button" class="btn ghost" id="copy-text">📋 Copia il programma come testo</button>
+      <button type="button" class="btn danger-ghost" id="reset-week">↩ Riporta questa settimana al programma base</button>
+    </div>
+    <div class="share-box" id="share-box" style="display:none"></div>
+
+    <div class="card">
+      <h3>Programma base dei nonni</h3>
+      <p style="margin:8px 0 0">Lunedì e giovedì da Nonno Francino, martedì e venerdì da Nonno Gionni e Nonna Gigia, mercoledì alterno (un mercoledì da Gionni e Gigia, quello dopo da Francino). Quando vai da Nonno Francino, a prenderti è sempre Nonno Gionni.</p>
+    </div>
+  </main>
+
+  <footer class="footer">Ale in Famiglia — versione GitHub Pages (statica)</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="schedule.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
